@@ -24,12 +24,6 @@ Note: the hero/section "ghost" text uses `#4a4947` rather than `--ghost` (`#2b2a
 ## Pixel scene
 `heroVisual` in `content.ts`: `'pixelScene'` or `'none'`. To replace the art, edit `src/components/PixelScene.tsx` (a 32x24 SVG grid), or swap it for an `<img>`.
 
-## Contact form backend
-`src/components/ContactForm.tsx` picks a backend from `.env`:
-- Formspree: `VITE_FORMSPREE_ID=xxxx`
-- EmailJS: `VITE_EMAILJS_SERVICE`, `VITE_EMAILJS_TEMPLATE`, `VITE_EMAILJS_KEY`
-- Neither set: a mock send (logs to the console) so the UI still works.
-
 ## Notes
 - lucide-react v1 has no brand icons, so socials use generic icons (see `Socials.tsx`).
 - TODO: OG image (`index.html`).

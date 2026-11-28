@@ -9,9 +9,7 @@ import {
   subscribeContent,
   type Content,
 } from '../data/content'
-import { subscribeMessages, type Message } from '../data/messages'
 import { ADMIN_EMAIL, auth, googleProvider } from '../lib/firebase'
-import { Inbox } from './Inbox'
 
 const inputCls = 'w-full rounded-lg bg-surface-2 px-3 py-2.5 text-base sm:py-2 sm:text-sm text-white placeholder:text-muted'
 const btn = 'min-h-10 rounded-lg border border-white/20 px-3.5 py-2 text-sm hover:border-lime hover:text-lime'
@@ -147,14 +145,12 @@ function List<T>({ title, items, onChange, make, render }: {
 const csv = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean)
 const lines = (s: string) => s.split('\n').filter((x) => x.trim())
 
-const TABS = ['Messages', 'Profile', 'Stats', 'Services', 'Projects', 'Skills', 'Experience', 'Education', 'Testimonials', 'FAQ', 'Socials', 'Form', 'Raw JSON'] as const
+const TABS = ['Profile', 'Stats', 'Services', 'Projects', 'Skills', 'Experience', 'Education', 'Testimonials', 'FAQ', 'Socials', 'Raw JSON'] as const
 type Tab = (typeof TABS)[number]
 
 function Panel({ user }: { user: User }) {
   const [draft, setDraft] = useState<Content>(() => JSON.parse(JSON.stringify(content)))
-  const [messages, setMessages] = useState<Message[]>([])
-  const unread = messages.filter((m) => !m.read).length
-  const [tab, setTab] = useState<Tab>('Messages')
+  const [tab, setTab] = useState<Tab>('Profile')
   const [status, setStatus] = useState<string>('')
   const [saving, setSaving] = useState(false)
   const [json, setJson] = useState('')
@@ -167,11 +163,7 @@ function Panel({ user }: { user: User }) {
     const unsubContent = subscribeContent((next) => {
       setDraft(JSON.parse(JSON.stringify(next)))
     })
-    const unsubMessages = subscribeMessages(
-      (msgs) => setMessages(msgs),
-      (err) => setStatus(`Messages sync error: ${err.message}`),
-    )
-    return () => { unsubContent(); unsubMessages() }
+    return unsubContent
   }, [])
 
   const save = async () => {
@@ -234,7 +226,7 @@ function Panel({ user }: { user: User }) {
                 <button onClick={() => { setTab(t); if (t === 'Raw JSON') { setJson(JSON.stringify(draft, null, 2)); setJsonErr('') } }}
                   aria-current={tab === t}
                   className={`min-h-10 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm md:w-full ${tab === t ? 'bg-lime text-black' : 'bg-surface hover:text-lime'}`}>
-                  {t}{t === 'Messages' && unread > 0 ? ` (${unread})` : ''}
+                  {t}
                 </button>
               </li>
             ))}
@@ -242,10 +234,6 @@ function Panel({ user }: { user: User }) {
         </nav>
 
         <section aria-label={tab} className="min-w-0 space-y-4">
-          {tab === 'Messages' && (
-            <Inbox messages={messages} />
-          )}
-
           {tab === 'Profile' && (
             <div className="grid gap-3 md:grid-cols-2">
               <Field label="Name" value={draft.name} onChange={(v) => up('name', v)} />
@@ -374,15 +362,6 @@ function Panel({ user }: { user: User }) {
             </div>
           )}
 
-          {tab === 'Form' && (
-            <div className="space-y-3">
-              <Field label="Contact headline (white)" value={draft.contactHeadline[0]} onChange={(v) => up('contactHeadline', [v, draft.contactHeadline[1]])} />
-              <Field label="Contact headline (ghost)" value={draft.contactHeadline[1]} onChange={(v) => up('contactHeadline', [draft.contactHeadline[0], v])} />
-              <Field label="WhatsApp Business number" value={draft.whatsappBusiness} onChange={(v) => up('whatsappBusiness', v)} />
-              <Field area label="Budget options (one per line)" value={draft.budgetOptions.join('\n')} onChange={(v) => up('budgetOptions', lines(v))} />
-            </div>
-          )}
-
           {tab === 'Raw JSON' && (
             <div className="space-y-3">
               <textarea className={`${inputCls} mono h-72 sm:h-[28rem]`} spellCheck={false} aria-label="Raw JSON" value={json} onChange={(e) => setJson(e.target.value)} />
@@ -441,7 +420,7 @@ export default function Admin() {
           </>
         ) : (
           <>
-            <p className="text-sm text-muted">Sign in with your admin Google account ({ADMIN_EMAIL}) to manage portfolio content and messages in real time.</p>
+            <p className="text-sm text-muted">Sign in with your admin Google account ({ADMIN_EMAIL}) to manage portfolio content in real time.</p>
             {err && <p role="alert" className="text-sm text-orange">{err}</p>}
             <button type="button" onClick={login} className="pixel-btn min-h-10 w-full rounded-lg bg-lime py-2 text-sm font-semibold text-black">
               Sign in with Google

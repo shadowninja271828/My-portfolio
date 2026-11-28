@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion'
-import { Briefcase, Folder, Home, PenSquare, Wrench } from 'lucide-react'
+import { Briefcase, Folder, Home, Mail, Wrench } from 'lucide-react'
 import { useState } from 'react'
 import { content } from '../data/content'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 import { PixelCrown } from './PixelCrown'
 
 const ICONS: Record<string, typeof Home> = {
-  home: Home, projects: Folder, experience: Briefcase, skills: Wrench, contact: PenSquare,
+  home: Home, projects: Folder, experience: Briefcase, skills: Wrench, contact: Mail,
 }
 
 export function FloatingNav({ ids }: { ids: string[] }) {

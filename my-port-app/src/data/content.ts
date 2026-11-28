@@ -79,16 +79,10 @@ export const content = {
   testimonials: [] as Testimonial[], // hidden when empty
   faq: [] as Faq[], // hidden when empty
 
-  budgetOptions: ['TODO_BUDGET Under $1k', 'TODO_BUDGET $1k - $5k', 'TODO_BUDGET $5k+'],
-
   // Only non-empty entries are rendered.
   socials: { github: '', linkedin: '', instagram: '', x: '', youtube: '', email: '' } as Record<
     'github' | 'linkedin' | 'instagram' | 'x' | 'youtube' | 'email', string
   >,
-
-  // Form backend: set VITE_FORMSPREE_ID or EmailJS keys in .env; otherwise a mock is used.
-  contactHeadline: ["LET'S WORK", 'TOGETHER'] as [string, string],
-  whatsappBusiness: '+91 7074988045',
 
   nav: [
     { id: 'home', label: 'Home' },

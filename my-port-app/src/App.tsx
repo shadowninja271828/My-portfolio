@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { Mail, MessageCircle } from 'lucide-react'
 import { content, subscribeContent } from './data/content'
 import { BentoGrid } from './components/BentoGrid'
-import { ContactForm } from './components/ContactForm'
 import { Faq, Testimonials } from './components/Extras'
 import { FloatingNav } from './components/FloatingNav'
 import { Footer } from './components/Footer'
@@ -79,7 +79,27 @@ export default function App() {
             <Section id="faq" index={String(n++).padStart(2, '0')} title="FAQ"><Faq /></Section>
           )}
 
-          <ContactForm />
+          <Section id="contact" index={String(n++).padStart(2, '0')} title="Contact">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <a
+                href="https://ig.me/m/crowncraft_dev"
+                target="_blank"
+                rel="noreferrer noopener"
+                className="flex min-h-16 items-center gap-3 rounded-2xl border border-white/10 bg-surface p-4 transition-colors hover:border-lime hover:text-lime"
+              >
+                <MessageCircle className="size-5" aria-hidden="true" />
+                <span>DM me on Instagram <span className="text-muted">@crowncraft_dev</span></span>
+              </a>
+              <a
+                href="mailto:crowncraftdev@gmail.com"
+                className="flex min-h-16 items-center gap-3 rounded-2xl border border-white/10 bg-surface p-4 transition-colors hover:border-lime hover:text-lime"
+              >
+                <Mail className="size-5" aria-hidden="true" />
+                <span>Email me <span className="text-muted">crowncraftdev@gmail.com</span></span>
+              </a>
+            </div>
+          </Section>
+
           <Footer />
         </main>
       </div>
