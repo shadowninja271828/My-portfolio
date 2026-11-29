@@ -7,6 +7,7 @@ import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/silkscreen/400.css'
 import './index.css'
 import App from './App'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 
 const Admin = lazy(() => import('./admin/Admin'))
 const isAdmin = /\/admin\/?$/.test(window.location.pathname)
@@ -23,7 +24,10 @@ createRoot(document.getElementById('root')!).render(
         <Admin />
       </Suspense>
     ) : (
-      <App />
+      <>
+        <App />
+        <SpeedInsights />
+      </>
     )}
   </StrictMode>,
 )
